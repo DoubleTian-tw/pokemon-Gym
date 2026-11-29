@@ -24,6 +24,8 @@ export interface RecommendedAttacker {
   pokemon: PokemonCandidate;
   coveredDefenderIds: readonly string[];
   score: number;
+  /** 是否屬於策展熱門打手清單 */
+  isPopular: boolean;
 }
 
 export interface GymMatchupResult {
@@ -72,6 +74,8 @@ export interface GraphNodeViewModel {
   coverageCount: number;
   totalDefenders: number;
   isUncovered: boolean;
+  /** 攻擊方節點是否為策展熱門打手（防守方固定為 false） */
+  isPopularAttacker: boolean;
   isFocused: boolean;
   isNeighbor: boolean;
   isDimmed: boolean;

@@ -9,7 +9,7 @@ export interface UseVirtualGridOptions {
   itemHeight: number;
   /** 列與欄間距（px） */
   gap: number;
-  /** 上下緩衝列數（預設 3） */
+  /** 上下緩衝列數（預設 8） */
   overscan?: number;
   /** 依容器寬度計算欄數（預設 width >= 440 ? 3 : 2） */
   getColumns?: (width: number) => number;
@@ -44,7 +44,7 @@ export function useVirtualGrid({
   itemCount,
   itemHeight,
   gap,
-  overscan = 3,
+  overscan = 8,
   getColumns = defaultGetColumns,
   resetKey,
 }: UseVirtualGridOptions): UseVirtualGridResult {
@@ -55,11 +55,19 @@ export function useVirtualGrid({
     key: string | number | undefined;
     top: number;
   }>({ key: resetKey, top: 0 });
-  const rafIdRef = useRef<number | null>(null);
 
   const containerRef = (node: HTMLDivElement | null) => {
     containerNodeRef.current = node;
     setContainerEl((prev) => (prev === node ? prev : node));
+    if (node) {
+      const nextWidth = node.clientWidth;
+      const nextHeight = node.clientHeight || 600;
+      setViewportSize((prev) =>
+        prev.width === nextWidth && prev.height === nextHeight
+          ? prev
+          : { width: nextWidth, height: nextHeight },
+      );
+    }
   };
 
   useEffect(() => {
@@ -89,20 +97,7 @@ export function useVirtualGrid({
     }
   }, [resetKey, containerEl]);
 
-  useEffect(() => {
-    return () => {
-      if (rafIdRef.current !== null) {
-        cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = null;
-      }
-    };
-  }, []);
-
   const resetScroll = () => {
-    if (rafIdRef.current !== null) {
-      cancelAnimationFrame(rafIdRef.current);
-      rafIdRef.current = null;
-    }
     if (containerNodeRef.current) {
       containerNodeRef.current.scrollTop = 0;
     }
@@ -111,13 +106,11 @@ export function useVirtualGrid({
 
   const onScroll: UIEventHandler<HTMLDivElement> = (event) => {
     const nextTop = event.currentTarget.scrollTop;
-    if (rafIdRef.current !== null) {
-      cancelAnimationFrame(rafIdRef.current);
-    }
-    rafIdRef.current = requestAnimationFrame(() => {
-      rafIdRef.current = null;
-      setScrollState({ key: resetKey, top: nextTop });
-    });
+    setScrollState((prev) =>
+      prev.key === resetKey && prev.top === nextTop
+        ? prev
+        : { key: resetKey, top: nextTop },
+    );
   };
 
   const columns = Math.max(1, getColumns(viewportSize.width));

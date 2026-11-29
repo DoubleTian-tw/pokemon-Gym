@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import { useVirtualGrid } from "@/app/_hooks/use-virtual-grid";
+import { filterPokemonRoster } from "@/app/_lib/matchup-engine";
 import type { PokemonCandidate } from "@/app/_types/gym";
 import { PokemonSprite } from "@/components/pokemon-sprite";
 import { TypePill } from "@/components/type-pill";
@@ -13,7 +14,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { POKEMON_ROSTER_BY_ID } from "@/lib/pokemon-roster";
+import { Switch } from "@/components/ui/switch";
+import { type DefenderSortMode, isCommonGymDefender } from "@/lib/gym-meta";
+import {
+  GYM_NON_DEFENDABLE_ROSTER,
+  POKEMON_ROSTER_BY_ID,
+} from "@/lib/pokemon-roster";
 import { cn } from "@/lib/utils";
 
 const CARD_HEIGHT_PX = 132;
@@ -27,6 +33,10 @@ export interface DefenderPickerDialogProps {
   maxSlots?: number;
   searchQuery: string;
   onSearchQueryChange: (value: string) => void;
+  sortMode: DefenderSortMode;
+  onSortModeChange: (mode: DefenderSortMode) => void;
+  onlyFinalEvolution: boolean;
+  onOnlyFinalEvolutionChange: (checked: boolean) => void;
   onConfirmSelection: (ids: readonly string[]) => void;
 }
 
@@ -36,6 +46,10 @@ interface DefenderPickerBodyProps {
   maxSlots: number;
   searchQuery: string;
   onSearchQueryChange: (value: string) => void;
+  sortMode: DefenderSortMode;
+  onSortModeChange: (mode: DefenderSortMode) => void;
+  onlyFinalEvolution: boolean;
+  onOnlyFinalEvolutionChange: (checked: boolean) => void;
   onConfirmSelection: (ids: readonly string[]) => void;
 }
 
@@ -45,6 +59,10 @@ function DefenderPickerBody({
   maxSlots,
   searchQuery,
   onSearchQueryChange,
+  sortMode,
+  onSortModeChange,
+  onlyFinalEvolution,
+  onOnlyFinalEvolutionChange,
   onConfirmSelection,
 }: DefenderPickerBodyProps) {
   const [draftSelectedIds, setDraftSelectedIds] =
@@ -64,11 +82,25 @@ function DefenderPickerBody({
     itemCount: roster.length,
     itemHeight: CARD_HEIGHT_PX,
     gap: GRID_GAP_PX,
-    overscan: 3,
-    resetKey: searchQuery,
+    overscan: 8,
+    resetKey: `${searchQuery}|${sortMode}|${onlyFinalEvolution}`,
   });
 
   const visibleRoster = roster.slice(startIndex, endIndex);
+
+  const trimmedQuery = searchQuery.trim();
+  const excludedMatches =
+    roster.length === 0 && trimmedQuery
+      ? filterPokemonRoster(GYM_NON_DEFENDABLE_ROSTER, trimmedQuery, {
+          sortMode: "dex",
+        })
+      : [];
+  const excludedPreviewNames = excludedMatches
+    .slice(0, 3)
+    .map((pokemon) => pokemon.zhName)
+    .join("、");
+  const excludedOverflowSuffix =
+    excludedMatches.length > 3 ? ` 等 ${excludedMatches.length} 隻` : "";
 
   const selectedCandidates = draftSelectedIds
     .map((id) => POKEMON_ROSTER_BY_ID.get(id))
@@ -114,7 +146,7 @@ function DefenderPickerBody({
           value={searchQuery}
           onChange={(event) => onSearchQueryChange(event.target.value)}
           placeholder="搜尋繁中／英文名稱或屬性（例：阿羅拉、Dragonite、冰）..."
-          className="w-full bg-transparent text-base text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-secondary)] sm:text-sm"
+          className="w-full bg-transparent text-base text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-secondary)] sm:text-sm [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
         />
         {searchQuery ? (
           <button
@@ -126,6 +158,53 @@ function DefenderPickerBody({
             <X className="size-4" aria-hidden="true" />
           </button>
         ) : null}
+      </div>
+
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div
+          role="group"
+          aria-label="排序方式"
+          className="glass-tinted inline-flex items-center rounded-full border-[var(--glass-border-interactive)] p-0.5"
+        >
+          <button
+            type="button"
+            aria-pressed={sortMode === "meta"}
+            onClick={() => onSortModeChange("meta")}
+            className={cn(
+              "glass-motion-safe min-h-8 rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+              sortMode === "meta"
+                ? "bg-gradient-to-b from-[var(--apple-blue-deep)] to-[var(--apple-blue-darker)] text-white shadow-sm"
+                : "text-[var(--ink-muted-glass)] hover:text-white",
+            )}
+          >
+            常見優先
+          </button>
+          <button
+            type="button"
+            aria-pressed={sortMode === "dex"}
+            onClick={() => onSortModeChange("dex")}
+            className={cn(
+              "glass-motion-safe min-h-8 rounded-full px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+              sortMode === "dex"
+                ? "bg-gradient-to-b from-[var(--apple-blue-deep)] to-[var(--apple-blue-darker)] text-white shadow-sm"
+                : "text-[var(--ink-muted-glass)] hover:text-white",
+            )}
+          >
+            圖鑑編號
+          </button>
+        </div>
+
+        <label
+          htmlFor="defender-only-final-evolution"
+          className="glass-tinted inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border-[var(--glass-border-interactive)] px-3 py-1 text-xs font-semibold text-[var(--ink-primary)]"
+        >
+          <span>僅最終進化</span>
+          <Switch
+            id="defender-only-final-evolution"
+            checked={onlyFinalEvolution}
+            onCheckedChange={onOnlyFinalEvolutionChange}
+          />
+        </label>
       </div>
 
       {selectedCandidates.length > 0 ? (
@@ -168,10 +247,28 @@ function DefenderPickerBody({
       </p>
 
       {roster.length === 0 ? (
-        <div className="flex min-h-[160px] flex-1 items-center justify-center rounded-[var(--radius-slot)] border border-dashed border-white/20 p-6 text-center text-[13px] text-[var(--ink-secondary)]">
-          {searchQuery.trim()
-            ? `找不到符合「${searchQuery.trim()}」的寶可夢`
-            : "目前尚無可挑選的寶可夢資料"}
+        <div
+          role="status"
+          className="flex min-h-[160px] flex-1 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-slot)] border border-dashed border-white/20 p-6 text-center text-[13px] text-[var(--ink-secondary)]"
+        >
+          {excludedMatches.length > 0 ? (
+            <>
+              <p className="font-semibold text-balance text-[var(--ink-primary)]">
+                符合「{trimmedQuery}」的寶可夢都不能當道館守衛
+              </p>
+              <p className="text-xs leading-relaxed text-pretty">
+                包含{excludedPreviewNames}
+                {excludedOverflowSuffix}
+                。傳說、幻獸、究極異獸，以及超級進化、原始回歸、暗影型態，都不能駐守道館。
+              </p>
+            </>
+          ) : (
+            <p>
+              {trimmedQuery
+                ? `找不到符合「${trimmedQuery}」的寶可夢`
+                : "目前尚無可挑選的寶可夢資料"}
+            </p>
+          )}
         </div>
       ) : (
         <div
@@ -215,6 +312,11 @@ function DefenderPickerBody({
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[var(--obsidian-canvas)]/92 via-[var(--obsidian-canvas)]/45 to-transparent"
                     />
+                    {isCommonGymDefender(candidate.id) ? (
+                      <span className="glass-tinted pointer-events-none absolute top-2 left-2 z-10 rounded-full px-2 py-0.5 text-[10px] leading-none font-semibold text-[var(--ink-primary)]">
+                        常見
+                      </span>
+                    ) : null}
                     {active ? (
                       <span
                         aria-hidden="true"
@@ -252,6 +354,10 @@ export function DefenderPickerDialog({
   maxSlots = 6,
   searchQuery,
   onSearchQueryChange,
+  sortMode,
+  onSortModeChange,
+  onlyFinalEvolution,
+  onOnlyFinalEvolutionChange,
   onConfirmSelection,
 }: DefenderPickerDialogProps) {
   return (
@@ -264,6 +370,10 @@ export function DefenderPickerDialog({
             maxSlots={maxSlots}
             searchQuery={searchQuery}
             onSearchQueryChange={onSearchQueryChange}
+            sortMode={sortMode}
+            onSortModeChange={onSortModeChange}
+            onlyFinalEvolution={onlyFinalEvolution}
+            onOnlyFinalEvolutionChange={onOnlyFinalEvolutionChange}
             onConfirmSelection={onConfirmSelection}
           />
         ) : null}

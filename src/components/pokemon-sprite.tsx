@@ -62,7 +62,7 @@ export function PokemonSprite({
           src={src}
           alt={name}
           loading={priority ? "eager" : "lazy"}
-          decoding="async"
+          decoding={priority ? "sync" : "async"}
           onError={() => setFailedSrc(src)}
           className="glass-motion-safe size-full object-cover transition-transform duration-300 group-hover:scale-105"
           style={{ objectPosition }}

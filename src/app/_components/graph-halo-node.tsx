@@ -1,6 +1,7 @@
 "use client";
 
 import type { PointerEvent } from "react";
+import { Star } from "lucide-react";
 import type { GraphNodeViewModel } from "@/app/_types/gym";
 import { PokemonSprite } from "@/components/pokemon-sprite";
 import { hexToRgba, POKEMON_TYPE_META } from "@/lib/pokemon-types";
@@ -44,7 +45,13 @@ export function GraphHaloNode({
           onSelect(node.nodeId);
         }}
         onPointerDown={(event) => onPointerDown?.(event, node)}
-        aria-label={`${node.pokemon.zhName}${node.side === "attacker" ? `（覆蓋 ${node.coverageCount}/${node.totalDefenders}）` : node.isUncovered ? "（尚未覆蓋）" : ""}`}
+        aria-label={`${node.pokemon.zhName}${
+          node.side === "attacker"
+            ? `${node.isPopularAttacker ? "（熱門打手，" : "（"}覆蓋 ${node.coverageCount}/${node.totalDefenders}）`
+            : node.isUncovered
+              ? "（尚未覆蓋）"
+              : ""
+        }`}
         aria-pressed={node.isFocused}
         className={cn(
           "group relative size-12 overflow-hidden rounded-full bg-[var(--graphite-depth)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black",
@@ -62,6 +69,15 @@ export function GraphHaloNode({
           objectPosition="50% 25%"
         />
       </button>
+
+      {node.side === "attacker" && node.isPopularAttacker ? (
+        <span
+          aria-hidden="true"
+          className="glass-tinted pointer-events-none absolute -top-1.5 -left-1.5 inline-flex size-4 items-center justify-center rounded-full text-[var(--uncovered-amber)]"
+        >
+          <Star className="size-2.5 fill-current" />
+        </span>
+      ) : null}
 
       {node.side === "attacker" ? (
         <span

@@ -35,7 +35,7 @@ jobs:
       - name: Check roster diff
         id: diff
         run: |
-          if [ -n "$(git status --porcelain src/data/pokemon-roster.json)" ]; then
+          if [ -n "$(git status --porcelain src/data/pokemon-roster.json src/data/gym-meta.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -58,7 +58,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add src/data/pokemon-roster.json
+          git add src/data/pokemon-roster.json src/data/gym-meta.json
           git commit -m "chore/Sync weekly pokemon roster"
           git fetch origin "$BRANCH" 2>/dev/null || true
           git push --force-with-lease origin "$BRANCH"
@@ -68,5 +68,5 @@ jobs:
               --base main \
               --head "$BRANCH" \
               --title "chore/Sync weekly pokemon roster" \
-              --body '自動同步 `pvpoke/pvpoke` 與 PokéAPI GraphQL v1beta2 靜態圖鑑資料（`src/data/pokemon-roster.json`）。'
+              --body '自動同步 `pvpoke/pvpoke`、PokéAPI GraphQL v1beta2 與 Pokémon GO Hub 靜態圖鑑及道館 Meta 資料（`src/data/pokemon-roster.json`、`src/data/gym-meta.json`）。'
           fi

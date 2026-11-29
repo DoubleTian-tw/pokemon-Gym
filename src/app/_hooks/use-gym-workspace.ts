@@ -17,10 +17,12 @@ import {
   filterPokemonRoster,
 } from "@/app/_lib/matchup-engine";
 import type { GymMatchupResult, GymStageView } from "@/app/_types/gym";
+import type { DefenderSortMode } from "@/lib/gym-meta";
 import {
   DEFAULT_SAMPLE_DEFENDER_IDS,
+  GYM_DEFENDABLE_ID_SET,
+  GYM_DEFENDABLE_ROSTER,
   POKEMON_ROSTER,
-  POKEMON_ROSTER_ID_SET,
 } from "@/lib/pokemon-roster";
 
 function resolveGymStage(
@@ -50,6 +52,8 @@ export function useGymWorkspace() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortMode, setSortMode] = useState<DefenderSortMode>("meta");
+  const [onlyFinalEvolution, setOnlyFinalEvolution] = useState(true);
   const [resetVersion, setResetVersion] = useState(0);
   const [lockedNodeIds, setLockedNodeIds] = useState<readonly string[]>([]);
   const { preferences, updatePreference, resetPreferences } =
@@ -57,7 +61,7 @@ export function useGymWorkspace() {
 
   const defenderIds = parseDefenderIdsParam(
     searchParams.get(DEFENDER_QUERY_KEY),
-    POKEMON_ROSTER_ID_SET,
+    GYM_DEFENDABLE_ID_SET,
     MAX_DEFENDERS,
   );
   const devOverride = parseDevStageOverride(
@@ -65,7 +69,11 @@ export function useGymWorkspace() {
   );
 
   const matchup = computeGymMatchups(POKEMON_ROSTER, defenderIds);
-  const filteredRoster = filterPokemonRoster(POKEMON_ROSTER, searchQuery);
+  const filteredRoster = filterPokemonRoster(
+    GYM_DEFENDABLE_ROSTER,
+    searchQuery,
+    { sortMode, onlyFinalEvolution },
+  );
   const ambientColors = deriveAmbientColors(matchup.defenders);
   const stage = resolveGymStage(devOverride, matchup);
 
@@ -85,7 +93,7 @@ export function useGymWorkspace() {
   };
 
   const toggleDefender = (id: string) => {
-    if (!POKEMON_ROSTER_ID_SET.has(id)) return;
+    if (!GYM_DEFENDABLE_ID_SET.has(id)) return;
     if (defenderIds.includes(id)) {
       replaceDefenders(defenderIds.filter((item) => item !== id));
       return;
@@ -159,6 +167,10 @@ export function useGymWorkspace() {
     setOptionsOpen,
     searchQuery,
     setSearchQuery,
+    sortMode,
+    setSortMode,
+    onlyFinalEvolution,
+    setOnlyFinalEvolution,
     preferences,
     updatePreference,
     resetPreferences,

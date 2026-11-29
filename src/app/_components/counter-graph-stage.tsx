@@ -84,7 +84,7 @@ export function CounterGraphStage({
               className="absolute bottom-3 left-1/2 z-30 -translate-x-1/2 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
             >
               <X className="size-3.5" aria-hidden="true" />
-              顯示全部連線
+              顯示全部
             </Button>
           ) : null}
         </div>
