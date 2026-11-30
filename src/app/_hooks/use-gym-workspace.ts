@@ -156,8 +156,6 @@ export function useGymWorkspace() {
   return {
     defenderIds,
     defenders: matchup.defenders,
-    uncoveredDefenders:
-      stage.status === "ready" ? stage.matchup.uncoveredDefenders : [],
     filteredRoster,
     ambientColors,
     stage,

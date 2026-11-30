@@ -31,7 +31,7 @@ Pokémon Gym 是使用 Next.js App Router（React 19 + TypeScript + Tailwind CSS
 
 - **檔案命名與匯出**：所有檔案一律 `kebab-case`（如 `defender-slot-bar.tsx`、`use-gym-workspace.ts`）；**禁止 `index.ts` / `index.tsx` barrel file**。
 - **React 與 TypeScript**：預設 Server Component，僅互動或瀏覽器 API 邊界加 `"use client"`；頂層元件、Page、Hook 與匯出函式一律使用 `export function` / `export default function`；物件與 Props 用 `interface`，Union 用 `type`；`next.config.ts` 已開啟 `reactCompiler: true`，預設不手寫 `useMemo` / `useCallback`。
-- **Import 規範**：4 段分組（React/Next → 第三方 → `@/` → `./`）；僅同資料夾使用 `./`，跨資料夾一律使用 `@/`（禁止 `../`）。
+- **Import 規範**：4 段分組（React/Next → 第三方 → `@/` → `./`）；僅同資料夾使用 `./`，跨資料夾一律使用 `@/`（禁止 `../`）；例外：`e2e/` 不在 `src/` 內，內部互相匯入用 `./`、`./support/`，且不得匯入 `src/`。
 - **樣式與圖片**：Prettier（2 空格、雙引號、分號）；Tailwind v4 禁止動態拼接與任意色碼（可用必要幾何方括號），`disabled` 按鈕搭配 `not-disabled:hover/active`；本地圖資用 `next/image`，外部大量 CDN 圖可封裝原生 `<img>` 並補齊尺寸、`lazy`、fallback 與 ESLint 註解。
 
 ## 測試指南

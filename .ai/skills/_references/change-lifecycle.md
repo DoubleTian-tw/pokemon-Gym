@@ -10,7 +10,7 @@
 | 2 | `sd` | sd-writer | `docs/changes/<id>/sd.md` |
 | 3 | `implement` | implementer | `src/` 內的程式碼 |
 | 4 | `review` | reviewer + implementer (loop) | `docs/changes/<id>/handoff/review-output.md` |
-| 5 | `test` | tester + implementer (loop) | Node Vitest 測試與實跑驗證證據（`handoff/test-output.md`） |
+| 5 | `test` | tester + implementer (loop) | Node Vitest 測試、e2e 實跑結果與實跑驗證證據（`handoff/test-output.md`） |
 | 6 | `commit` | 主 orchestrator（不開 subagent） | git commit + push |
 
 ## 階段狀態
@@ -33,7 +33,7 @@ sa.done       → sd.in_progress
 sd.done       → implement.in_progress
 implement.done → review.in_progress
 review.done (no issues OR 達 3 輪) → test.in_progress
-test.done (含實跑 format/lint/build/test 全綠證據，或合法純文件例外) OR test.skipped → commit.in_progress
+test.done (含實跑 format/lint/build/test/test:e2e 全綠證據，e2e 紅燈則 needs_human 待人工確認，或合法純文件例外) OR test.skipped → commit.in_progress
 commit.done  → change 完成，提示 archive
 ```
 
@@ -60,14 +60,14 @@ commit.done  → change 完成，提示 archive
 `test` 階段採「**寫程式與出題分離 + 實跑證據閘門 + 最多 2 輪修復循環**」，由 orchestrator 控制：
 
 1. **完成閘門（硬性規則）**：
-   - 必須實際執行 `package.json` 既有自動驗證（目前為 `pnpm exec tsc --noEmit`、`pnpm lint`、`pnpm build`；若 `package.json` 有定義 `format:check` / `format` / `test` 則一併執行）並取得全綠輸出，才可標記 `test.done`。
+   - 必須實際執行 `package.json` 既有自動驗證（目前為 `pnpm exec tsc --noEmit`、`pnpm lint`、`pnpm build`；若 `package.json` 有定義 `format:check` / `format` / `test` 則一併執行；觸及 `src/` 或 UI 設定時加跑 `pnpm test:e2e`）並取得全綠輸出，才可標記 `test.done`。`pnpm test:e2e` 紅燈時不得自行放行、不得放寬斷言，標記 `needs_human`，人工確認後可進 commit。
    - 僅當本次變更純屬文件且未影響 `src/`、設定檔或套件依賴時，依 `docs/testing-guidelines.md` 可略過程式驗證並於 `test-output.md` 註明原因。
    - 若因環境或指令失敗未完成實跑驗證，**嚴禁標記 `done`**——一律標記 `needs_human` 或 `failed`，orchestrator 禁止推進至 `commit`。
-   - `pnpm dev` 視覺確認與手機瀏覽器驗收固定列在 `test-output.md` 的待後續驗收清單，不阻斷本 repo `commit`。
+   - `pnpm dev` 視覺確認與手機瀏覽器驗收固定列在 `test-output.md` 的待後續驗收清單，不阻斷本 repo `commit`。Playwright 已涵蓋的互動不再僅靠人工；文字規範（含畫面不得顯示 `2x`/`4x`）、真機觸控與視覺細節仍列人工。
 2. **Test-Fix Loop（上限 2 輪）**：
 
 ```
-1. 呼叫 tester → 若專案已設定 test script，依 SA/SD 獨立撰寫／更新邏輯測試並抽檢既有測試防作弊，再依 package.json 實跑全量自動驗證（tsc --noEmit / lint / build 及既有的 format:check / test）
+1. 呼叫 tester → 若專案已設定 test script，依 SA/SD 獨立撰寫／更新邏輯測試並抽檢既有測試防作弊，再依 package.json 實跑全量自動驗證（tsc --noEmit / lint / build 及既有的 format:check / test，並實跑 pnpm test:e2e）
 2. 若測試本身寫錯 → tester 自行修正重跑（不計入修復輪數）
 3. 若發現實作 Bug（handoff status: needs_human 且標記實作缺陷）：
    - 若 test_iterations < 2：

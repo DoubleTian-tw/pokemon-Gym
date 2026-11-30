@@ -127,6 +127,7 @@ export function PickerItem({ mode, name }: PickerItemProps) {
 - **只有同資料夾檔案允許用 `./`**（例如 `gym-workspace.tsx` 匯入 `./canvas-controls`）。
 - **所有跨資料夾匯入一律使用 `@/`**（包含 `page.tsx` 匯入 `@/app/_components/...`，以及 `_components` 匯入 `@/app/_types/...` 或 `@/app/_hooks/...`）。
 - **禁止 `../` 爬層匯入**，降低搬移與重構時的路徑修改成本。
+- **例外：`e2e/`**。`e2e/` 不在 `src/` 內，`@/` 別名不涵蓋；e2e 內檔案互相匯入一律用相對路徑（`./`、`./support/`），且不得匯入 `src/`。
 
 ```tsx
 "use client";

@@ -75,7 +75,7 @@ $ARGUMENTS
 ### 🚀 後續建議
 
 - 依 `docs/testing-guidelines.md` 與已核准範圍執行 Node Vitest 測試
-- UI／E2E 測試僅在規格已明確同意時執行
+- test 階段依 `docs/testing-guidelines.md` 實跑 `pnpm test:e2e`；紅燈標記 `needs_human`，不得放寬斷言
 - 考慮提交 Git Commit
 - 更新相關文檔
 ```

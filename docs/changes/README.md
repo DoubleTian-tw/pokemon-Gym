@@ -77,7 +77,7 @@ archive-change 時 `assets/` 會跟著搬到 `_archive/`，但**不會 merge 到
 | `sd-writer` | 寫 SD 文件 | Read, Glob, Grep, Write, Edit |
 | `implementer` | 實作程式碼 | Read, Glob, Grep, Edit, Write, Bash |
 | `reviewer` | Code Review（唯讀） | Read, Glob, Grep, Bash |
-| `tester` | E2E 測試 | Read, Glob, Grep, Edit, Write, Bash |
+| `tester` | 獨立驗證與 Playwright e2e 實跑 | Read, Glob, Grep, Edit, Write, Bash |
 
 Commit 階段由主 orchestrator 處理（不開 subagent），方便用戶看到實際 git 指令。
 

@@ -48,6 +48,12 @@ src/
 - **元件 Props 型別**（例如 `DefenderSlotBarProps`）永遠跟著元件定義，不納入三層升級。
 - **Domain 型別**（跨頁面共享的資料契約）待資料層定案後依統一規格決定來源。
 
+## E2E 測試目錄（`e2e/`）
+
+- Playwright 測試放在根目錄 `e2e/`（共用 helper 放 `e2e/support/`），設定檔為根目錄 `playwright.config.ts`，指令為 `pnpm test:e2e`。
+- `e2e/` 是跨路由的黑箱測試，不屬於 Route Co-location，也不得匯入 `src/`；內部互相匯入規則見 `docs/code-style-guide.md`。
+- 不驗證文字內容，細節見 `docs/testing-guidelines.md`。
+
 ---
 
 ## Server vs Client Component

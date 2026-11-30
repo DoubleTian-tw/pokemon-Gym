@@ -16,6 +16,16 @@ $ARGUMENTS
 - **featureModule**：功能模組名稱（必填，例：`course`、`order`、`member`）
 - **testCommand**：測試指令（選填；未提供時依 `package.json` scripts 與 `docs/testing-guidelines.md` 判斷是否可執行）
 
+## Playwright 規範（本 repo 已設定）
+
+- spec 放 `e2e/`，檔名 `kebab-case.spec.ts`；共用 helper 放 `e2e/support/`；不匯入 `src/` 任何程式碼，不新增 `data-testid`。
+- 測試名稱以 `[E2E-xx]` 開頭，編號延續既有（現有 `E2E-01`～`E2E-04`；`E2E-05` 已取消、編號不重用）。
+- 執行指令 `pnpm test:e2e`（需先 `pnpm exec playwright install chromium`）。
+- **不得產生文字斷言**：禁止 `toHaveText`、`toContainText`、`toHaveAccessibleName`、`getByText` 斷言、`innerText`／`textContent` 比對、數字倍率比對。可斷言：存在、可見、隱藏、數量、URL query、console error 數量。`aria-label`／role／name 僅用於定位。
+- **E2E-04 的膠囊 CSS locator（`div.glass-tinted.pointer-events-none`，限舞台內）是唯一例外，不得被本 skill 或其他 spec 援引。**
+- 紅燈走 `needs_human`，不得放寬斷言、刪除案例或自動更換指定寶可夢（`charizard`）。
+- 詳見 `docs/testing-guidelines.md`。
+
 ## Step 1：列出可用功能模組
 
 列出 `docs/features/` 目錄下所有功能模組供用戶選擇。
@@ -47,7 +57,8 @@ $ARGUMENTS
 先依 `package.json` scripts、既有測試目錄與 `docs/testing-guidelines.md` 判斷是否已有可用測試基礎設施。
 
 - 若已有已核准的 E2E / integration / component test 慣例：沿用既有測試檔案位置與命名
-- 若沒有測試基礎設施：不要新增未定案測試框架，改產出建議測試情境與手動驗收清單
+- 本 repo 已有 Playwright 基礎設施：沿用 `e2e/` 與 `playwright.config.ts`，遵守上方 Playwright 規範
+- 若在其他沒有測試基礎設施的情境：不要新增未定案測試框架，改產出建議測試情境與手動驗收清單
 - 測試內容應聚焦前端使用者流程、route、UI 狀態、API 錯誤呈現、權限可見性與響應式行為
 - 不預設本 repo 存在 `/api/*` 後端端點、Jest lifecycle 或測試資料清理流程
 
@@ -55,7 +66,7 @@ $ARGUMENTS
 
 1. 先讀取 `package.json` scripts 與 `docs/testing-guidelines.md`
 2. 若用戶提供 `testCommand`，確認它符合專案套件管理器與現有 script 後執行
-3. 若未提供 `testCommand`，優先使用 `package.json` 中既有測試 script
+3. 若未提供 `testCommand`，預設使用 `pnpm test:e2e`（`package.json` 既有 script）
 4. 若沒有可用測試 script 或測試工具尚未定案，不安裝新套件、不新增測試框架，改回報「目前無可執行測試」並提供手動驗收清單
 
 ## Step 6：分析測試或驗收結果

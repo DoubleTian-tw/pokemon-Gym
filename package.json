@@ -11,8 +11,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write src next.config.ts eslint.config.mjs postcss.config.mjs",
-    "format:check": "prettier --check src next.config.ts eslint.config.mjs postcss.config.mjs",
+    "format": "prettier --write src e2e playwright.config.ts next.config.ts eslint.config.mjs postcss.config.mjs",
+    "format:check": "prettier --check src e2e playwright.config.ts next.config.ts eslint.config.mjs postcss.config.mjs",
+    "test:e2e": "playwright test",
     "sync:ai": "node scripts/sync-ai.mjs",
     "sync:pokemon": "node scripts/sync-pokemon.mjs"
   },
@@ -28,6 +29,7 @@
     "tailwind-merge": "^3.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.0.0",
     "@types/react": "^19.1.0",

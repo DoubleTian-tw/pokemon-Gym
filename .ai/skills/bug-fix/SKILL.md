@@ -1,6 +1,6 @@
 ---
 name: bug-fix
-description: 科學化除錯與修復工作流程 - 邏輯類強制先寫 Node Vitest 紅燈重現，UI 類追蹤呼叫鏈取證後最小修復並列出人工/Playwright 驗證。當用戶說「修 bug」、「debug」、「修復錯誤」、「bug fix」時觸發。
+description: 科學化除錯與修復工作流程 - 邏輯類強制先寫 Node Vitest 紅燈重現，UI 類追蹤呼叫鏈取證後最小修復，實跑 `pnpm test:e2e` 驗證並將 Playwright 無法涵蓋項目列人工驗收。當用戶說「修 bug」、「debug」、「修復錯誤」、「bug fix」時觸發。
 argument-hint: "[Bug 描述或重現路徑]"
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash
 ---
@@ -17,7 +17,7 @@ $ARGUMENTS
 
 1. **先重現／取證、再談修**：**沒拿到失敗重現或實證根因前，嚴禁修改 `src/`**。
    - 邏輯／狀態／資料轉換／API error mapping 問題：強制先寫出失敗的 Node Vitest 測試（紅燈）。
-   - 純 UI／畫面互動／跨頁瀏覽器問題（超出 Node Vitest 範圍，且禁裝 `jsdom`／Testing Library）：先追蹤元件狀態與呼叫鏈取得確切因果證據；若能抽離成純函式邏輯則先抽離寫紅燈測試。
+   - 純 UI／畫面互動／跨頁瀏覽器問題（超出 Node Vitest 範圍，且禁裝 `jsdom`／Testing Library）：先追蹤元件狀態與呼叫鏈取得確切因果證據（驗證階段以 `pnpm test:e2e` 實跑）；若能抽離成純函式邏輯則先抽離寫紅燈測試。
 2. **科學排除、不靠猜測**：禁止憑直覺加上「順便加個 `?.`、`setTimeout` 或 `try/catch`」的猜測性修補。當證據推翻假說時，立即還原該假說引出的改動。
 3. **只改證據支持的最小範圍**：能精準在數行內解決，絕不順手重構無關模組；若發現大面積設計缺陷，修完本次 Bug 後另開 `/refactor` 或 `/start-change` 處理。
 4. **遵循專案邊界**：一律用 `pnpm`；嚴禁讀取／修改 `.env*`（`.env.example` 除外）；不擅動 `globals.css` design token 或擅自引入未定案資料層套件。
@@ -62,8 +62,10 @@ $ARGUMENTS
   pnpm lint
   pnpm build
   # 若 package.json 有定義 test script，一併執行 pnpm test
+  # UI 類或觸及 src/ UI 時加跑：
+  pnpm test:e2e
   ```
-- **跨面與人工驗證邊界**：涉及 UI 互動、版面或跨系統流程時，明確列出待人工於 `pnpm dev`（含手機瀏覽器）確認的操作步驟，**禁止將未經畫面／流程驗證的項目宣稱已完全驗收**。
+- **跨面與人工驗證邊界**：UI 修復須實跑 `pnpm test:e2e`，紅燈標記 `needs_human`、不得放寬斷言；Playwright 無法涵蓋的項目（文字規範、真機觸控、視覺細節）明確列出待人工於 `pnpm dev`（含手機瀏覽器）確認的操作步驟，**禁止將未經畫面／流程驗證的項目宣稱已完全驗收**。
 
 ### Step 5：提交順序建議（Failing Test Before Fix）
 

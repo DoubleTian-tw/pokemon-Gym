@@ -650,7 +650,7 @@ export interface RosterFilterOptions {
 | `empty`（舞台） | 無 `?d=` 或所有 ID 皆無效／不可守衛（`canDefendGym === false`） | `CounterGraphStage` → `GraphStageEmpty` | 顯示「選擇 1～6 隻防守寶可夢」與「新增」按鈕；`CanvasControls` 停用 |
 | `loading`（舞台） | `<Suspense>` 解析中或 `?state=loading`（僅開發環境） | `GymWorkspaceSkeleton` / `GraphStageLoading` | 顯示「正在取得推薦...」與佔位骨架；`CanvasControls` 停用 |
 | `error`（舞台） | `?state=error`（僅開發環境）或資料異常 | `CounterGraphStage` → `GraphStageError` | 顯示錯誤訊息與「重試」按鈕；點擊重試清除異常狀態 |
-| `ready`（舞台） | 至少 1 隻有效可守衛寶可夢 | `CounterGraphStage` → `GraphEngineSvg` | 顯示推薦打手（最多 4 隻，**[🆕 v1.3]** 含 Mega／Primal／特殊／上榜精選 Shadow，依 `popularAttackerRank` 與暗影戰力補正排序，前 100 名節點左上角顯示 `.glass-tinted` 星號徽章）、守衛節點與 5 級中文標籤；若有未覆蓋守衛則顯示 `UncoveredAlertStrip` 與虛線外框 |
+| `ready`（舞台） | 至少 1 隻有效可守衛寶可夢 | `CounterGraphStage` → `GraphEngineSvg` | 顯示推薦打手（最多 4 隻，**[🆕 v1.3]** 含 Mega／Primal／特殊／上榜精選 Shadow，依 `popularAttackerRank` 與暗影戰力補正排序，前 100 名節點左上角顯示 `.glass-tinted` 星號徽章）、守衛節點與 5 級中文標籤；未覆蓋守衛以節點虛線外框標示 |
 | 搜尋無結果（彈窗） | `filteredRoster.length === 0`（含搜尋神獸／Mega／Shadow 名稱） | `DefenderPickerDialog` | 顯示「找不到符合『關鍵字』的寶可夢」（僅在 `filteredRoster.length === 0` 時，由 `DefenderPickerBody` 以 `filterPokemonRoster(GYM_NON_DEFENDABLE_ROSTER, query)` 比對；若命中則於同一空狀態內顯示標題「符合『關鍵字』的寶可夢都不能當道館守衛」與一行規則說明，不另設提示列），保留排序切換器、`僅最終進化` 開關、`draftSelectedIds` 與「清除搜尋」鈕 |
 | 圖片降級（局部） | `spriteUrl` 載入失敗 | `PokemonSprite` | 顯示 `ImageOff` 佔位圖示與屬性漸層底色，不阻斷選取與計算，不影響 `常見`／星號徽章呈現 |
 
