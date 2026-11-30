@@ -8,8 +8,8 @@
 
 - 升級從 `dev` 衍生的 `feat/pokemon-gym-upgrade` 進行。從根目錄的 [todo.md](../todo.md) 找交付物與驗收條件，從 [Active Epic](./epics/_active.md) 進入唯一的 Epic 進度檔。待辦編號用於追蹤交付物。涉及完整 Change 流程的項目會連到對應的 Epic 拆解；執行 Epic 前，請先確認待辦列出的前置交付物。
 - 執行 `pnpm run sync:ai`，將 [`.ai/`](../.ai/README.md) 內的 agents、commands 和 skills 同步至 `.agents/` 與 `.claude/`。也可直接閱讀來源文件，以互動模式執行。
-- 將流程中的安裝、型別檢查、lint、建置與開發伺服器步驟對應至 `pnpm install --frozen-lockfile`、`pnpm exec tsc --noEmit`、`pnpm lint`、`pnpm build` 和 `pnpm dev`。本 repo 目前沒有格式化（`format`）、單元測試或 E2E 指令。參照[測試指南](./testing-guidelines.md)記錄實際結果。
-- 自動化測試（Vitest / Playwright）與 `format` 指令目前尚未設定，一律以本 repo 的 `package.json` 與實際程式碼及文件為依據。
+- 將流程中的安裝、型別檢查、lint、建置與開發伺服器步驟對應至 `pnpm install --frozen-lockfile`、`pnpm exec tsc --noEmit`、`pnpm lint`、`pnpm build` 和 `pnpm dev`。格式化使用 `pnpm format` / `pnpm format:check`，E2E 使用 `pnpm test:e2e`（首次需 `pnpm exec playwright install chromium`），目前沒有單元測試指令。參照[測試指南](./testing-guidelines.md)記錄實際結果。
+- Vitest 尚未設定（另開 change），Playwright 已設定（`pnpm test:e2e`），一律以本 repo 的 `package.json` 與實際程式碼及文件為依據。
 - Commit、push、合併、發布與本機工具同步依該次任務的授權範圍執行。遇到流程內的自動操作時，先核對授權和本 repo 的設定。PRD 交付物可先用 `draft-prd` 的獨立主題流程處理。
 
 本文件已補上 Pokémon Gym 的指令、入口與驗收方式，並作為本專案 AI 開發流程的操作基準。
@@ -61,7 +61,7 @@
 | `/code-review`           | 系統化審查（依嚴重程度分級）                                  |
 | `/code-review-fix`       | 依 review 報告修復                                            |
 | `/code-review-loop`      | 循環 review + fix（最多 3 輪）                                |
-| `/auto-e2e-test`         | 從 SA/SD 自動產生 e2e 測試                                    |
+| `/auto-e2e-test`         | 依 SA/SD 產生符合 `e2e/` 規則的 Playwright spec             |
 | `/existing-feature-docs` | 從 code 反推 SA/SD（純逆向工程）                              |
 | `/draft-prd`             | 從 spec / epic / 主題產 PRD 文件給 PM 看（依 prd-basic 風格） |
 
@@ -92,7 +92,7 @@
 | 架構設計定形          | `/architect "<問題>"`（產出 Shape A vs Shape B 型別與資料流草圖並擇一）                                                                                                                                                             |
 | 程式碼審查            | 說「review chat 模組」（觸發 `/code-review`）                                                                                                                                                                                       |
 | Review 到沒問題       | 說「review 到沒問題」（觸發 `/code-review-loop`）                                                                                                                                                                                   |
-| 跑既有測試            | 依[測試指南](./testing-guidelines.md)執行 lint、建置和相關瀏覽器驗證                                                                            |
+| 跑既有測試            | 依[測試指南](./testing-guidelines.md)執行 lint、建置與 `pnpm test:e2e`，Playwright 無法涵蓋項目列人工驗收                                                                            |
 | 補既有功能的 e2e 測試 | `/auto-e2e-test`                                                                                                                                                                                                                    |
 | 為既有 code 補 SA/SD  | `/existing-feature-docs`                                                                                                                                                                                                            |
 | 寫 PRD 給 PM/設計師看 | `/draft-prd`（從 active change/epic 產，或自由主題）                                                                                                                                                                                |

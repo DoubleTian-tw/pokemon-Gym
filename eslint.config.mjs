@@ -11,6 +11,8 @@ const eslintConfig = [
       "next-env.d.ts",
       "src/legacy-backup/**",
       "scripts/**",
+      "test-results/**",
+      "playwright-report/**",
     ],
   },
   ...[nextCoreWebVitals].flat(),

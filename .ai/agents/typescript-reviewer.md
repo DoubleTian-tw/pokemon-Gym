@@ -104,7 +104,7 @@ pnpm build
 # 若 package.json 明確定義 format、typecheck 或 test script，使用 pnpm <script>
 ```
 
-不要自行假設 Vitest、Jest、Playwright、MSW、npm audit 或 yarn/npm/bun 指令存在；先以 `package.json` 為準。
+不要自行假設 Vitest、Jest、MSW、npm audit 或 yarn/npm/bun 指令存在；Playwright 以 `package.json` 的 `test:e2e` 為準，其餘先以 `package.json` 為準。
 
 ## 批准標準
 
