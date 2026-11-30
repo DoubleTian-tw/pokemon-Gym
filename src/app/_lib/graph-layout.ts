@@ -65,7 +65,7 @@ export function computeGraphViewModel(
     const built = buildEdgeModel(
       {
         edgeId: `counter:${item.attackerId}:${item.defenderId}`,
-        kind: item.multiplier >= 4 ? "counter-4x" : "counter-2x",
+        kind: item.multiplier >= 2.5 ? "counter-double" : "counter-effective",
         sourceId: `atk:${item.attackerId}`,
         targetId: `def:${item.defenderId}`,
         controlOffsetY: riskPairSet.has(`${item.attackerId}:${item.defenderId}`)
@@ -133,6 +133,7 @@ export function computeGraphViewModel(
     pokemon: GymMatchupResult["defenders"][number],
     side: "attacker" | "defender",
     coverageCount: number,
+    isPopularAttacker = false,
   ): GraphNodeViewModel => {
     const pos = posMap.get(nodeId) ?? { x: ATTACKER_X, y: height / 2 };
     const isFocused = activeFocusIds.has(nodeId);
@@ -147,6 +148,7 @@ export function computeGraphViewModel(
       coverageCount,
       totalDefenders: matchup.defenders.length,
       isUncovered: side === "defender" && uncoveredSet.has(pokemon.id),
+      isPopularAttacker: side === "attacker" && isPopularAttacker,
       isFocused,
       isNeighbor,
       isDimmed: activeFocusIds.size > 0 && !isFocused && !isNeighbor,
@@ -165,6 +167,7 @@ export function computeGraphViewModel(
           a.pokemon,
           "attacker",
           a.coveredDefenderIds.length,
+          a.isPopular,
         ),
       ),
       ...matchup.defenders.map((d) =>

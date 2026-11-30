@@ -21,6 +21,10 @@ export function GymWorkspace() {
     setOptionsOpen,
     searchQuery,
     setSearchQuery,
+    sortMode,
+    setSortMode,
+    onlyFinalEvolution,
+    setOnlyFinalEvolution,
     preferences,
     updatePreference,
     resetPreferences,
@@ -72,6 +76,10 @@ export function GymWorkspace() {
         selectedIds={defenderIds}
         searchQuery={searchQuery}
         onSearchQueryChange={setSearchQuery}
+        sortMode={sortMode}
+        onSortModeChange={setSortMode}
+        onlyFinalEvolution={onlyFinalEvolution}
+        onOnlyFinalEvolutionChange={setOnlyFinalEvolution}
         onConfirmSelection={(ids) => {
           replaceDefenders(ids);
           setDrawerOpen(false);

@@ -6,6 +6,8 @@ out
 node_modules
 public
 src/legacy-backup
+src/data/pokemon-roster.json
+src/data/gym-meta.json
 pnpm-lock.yaml
 next-env.d.ts
 tsconfig.tsbuildinfo
