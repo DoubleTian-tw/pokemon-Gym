@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T08:58:12.725947+00:00",
+  "title": "Design System: Pokémon Gym",
+  "extensions": {
+    "colorMeta": {
+      "apple-blue": {
+        "role": "primary",
+        "displayName": "Apple Tactical Blue",
+        "canonical": "#0a84ff",
+        "tonalRamp": [
+          "#0f263d",
+          "#004387",
+          "#0060c1",
+          "#007dfb",
+          "#379aff",
+          "#71b8ff",
+          "#abd5ff",
+          "#ebf2fa"
+        ]
+      },
+      "counter-green": {
+        "role": "secondary",
+        "displayName": "Counter Emerald",
+        "canonical": "#30d158",
+        "tonalRamp": [
+          "#18351f",
+          "#196e2e",
+          "#239e42",
+          "#2ece55",
+          "#5bdb7b",
+          "#8be5a1",
+          "#baf0c8",
+          "#edf7f0"
+        ]
+      },
+      "risk-red": {
+        "role": "secondary",
+        "displayName": "Risk Crimson",
+        "canonical": "#ff453a",
+        "tonalRamp": [
+          "#3d120f",
+          "#870800",
+          "#c10b00",
+          "#fb0e00",
+          "#ff4237",
+          "#ff7971",
+          "#ffb0ab",
+          "#faebeb"
+        ]
+      },
+      "uncovered-amber": {
+        "role": "secondary",
+        "displayName": "Uncovered Amber",
+        "canonical": "#ff9f0a",
+        "tonalRamp": [
+          "#3d2b0f",
+          "#875200",
+          "#c17500",
+          "#fb9900",
+          "#ffb037",
+          "#ffc771",
+          "#ffdeab",
+          "#faf4eb"
+        ]
+      },
+      "obsidian-canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "#0b0c10",
+        "tonalRamp": [
+          "#22242a",
+          "#373c50",
+          "#4f5672",
+          "#667095",
+          "#8890ad",
+          "#abb0c5",
+          "#cdd0dd",
+          "#f1f1f4"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#1d262f",
+          "#28435e",
+          "#3a6187",
+          "#4b7eb0",
+          "#739bc3",
+          "#9cb8d4",
+          "#c4d5e6",
+          "#eff2f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "HeadBar 頁面標題。"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "按鈕、Dock、標題（最常用字級）。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "卡片名稱與控制列標籤。"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "屬性標籤與倍率標籤。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-panel-rim",
+        "value": "0 8px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.32)",
+        "purpose": "磨砂玻璃面板。"
+      },
+      {
+        "name": "floating-dock",
+        "value": "0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.36)",
+        "purpose": "底部 Dock。"
+      },
+      {
+        "name": "glass-sheet",
+        "value": "0 24px 54px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.36)",
+        "purpose": "Dialog 與抽屜。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-scale",
+        "value": "scale(0.96)",
+        "purpose": "按壓回饋。"
+      },
+      {
+        "name": "ambient-transition",
+        "value": "500ms ease-out",
+        "purpose": "氛圍光暈換色。"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "120ms color/opacity only",
+        "purpose": "prefers-reduced-motion 退路。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "390px"
+      },
+      {
+        "name": "container",
+        "value": "576px"
+      },
+      {
+        "name": "wide",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Glass Primary Button",
+      "kind": "button",
+      "refersTo": "button-glass-primary",
+      "description": "主要操作，藍色漸層膠囊。",
+      "html": "<button class=\"ds-btn-primary\">完成</button>",
+      "css": ".ds-btn-primary{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(to bottom,#0066d6,#0052b3);color:#fff;font:600 13px -apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.45);transition:filter .15s,transform .15s}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:active{transform:scale(.96)}.ds-btn-primary:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}"
+    },
+    {
+      "name": "Glass Secondary Button",
+      "kind": "button",
+      "refersTo": "button-glass-secondary",
+      "description": "次要操作，實心玻璃膠囊。",
+      "html": "<button class=\"ds-btn-secondary\">重置視角</button>",
+      "css": ".ds-btn-secondary{min-height:40px;padding:8px 16px;border-radius:999px;background:rgba(18,22,34,.8);border:1px solid rgba(255,255,255,.3);color:#f8fafc;font:600 13px -apple-system,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.24);transition:background .15s,transform .15s}.ds-btn-secondary:hover{background:rgba(255,255,255,.16)}.ds-btn-secondary:active{transform:scale(.96)}.ds-btn-secondary:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}"
+    },
+    {
+      "name": "Glass Panel",
+      "kind": "card",
+      "refersTo": "glass-panel",
+      "description": "磨砂玻璃面板，守衛條與畫布容器。",
+      "html": "<div class=\"ds-panel\">敵方道館守衛 (4 / 6)</div>",
+      "css": ".ds-panel{padding:10px;border-radius:22px;font:600 13px -apple-system,sans-serif;background:rgba(18,22,34,.56);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.32);color:#f8fafc;}"
+    },
+    {
+      "name": "Type Pill",
+      "kind": "chip",
+      "refersTo": "type-pill",
+      "description": "屬性標籤，實色底。",
+      "html": "<span class=\"ds-type-pill\">火</span>",
+      "css": ".ds-type-pill{display:inline-flex;padding:4px 8px;border-radius:999px;background:#f08030;color:#0b0c10;font:700 11px/1 -apple-system,sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "Floating Tab Bar",
+      "kind": "nav",
+      "refersTo": "floating-dock",
+      "description": "底部懸浮 Dock 導覽。",
+      "html": "<nav class=\"ds-dock\"><a class=\"ds-tab is-active\">Gym</a><a class=\"ds-tab\">Pokedex</a><a class=\"ds-tab\">About</a></nav>",
+      "css": ".ds-dock{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:340px;padding:4px;border-radius:999px;background:rgba(22,26,39,.72);backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.36)}.ds-tab{min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:rgba(226,232,240,.84);font:600 13px -apple-system,sans-serif;transition:background .15s}.ds-tab:hover{background:rgba(255,255,255,.08);color:#fff}.ds-tab.is-active{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38)}"
+    },
+    {
+      "name": "Counter Graph Edges",
+      "kind": "custom",
+      "description": "剋制實線（綠）與反打虛線（紅）。",
+      "html": "<svg class=\"ds-edges\" width=\"200\" height=\"44\" viewBox=\"0 0 200 44\"><line x1=\"8\" y1=\"12\" x2=\"192\" y2=\"12\" class=\"ds-counter\"/><line x1=\"8\" y1=\"32\" x2=\"192\" y2=\"32\" class=\"ds-risk\"/></svg>",
+      "css": ".ds-counter{stroke:#30d158;stroke-width:2.5;opacity:.65}.ds-risk{stroke:#ff453a;stroke-width:1.8;stroke-dasharray:5 4;opacity:.65}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tactile Liquid Glass Observatory",
+    "overview": "深石墨畫布搭配隨守衛主屬性變化的低飽和氛圍光暈，上層為磨砂玻璃面板；彩度集中在寶可夢插圖、18 屬性色與紅綠語意連線。",
+    "keyCharacteristics": [
+      "磨砂玻璃加上緣高光",
+      "隨屬性變化的氛圍光暈",
+      "CSS 變數管理的圓角層級",
+      "綠實線剋制、紅虛線反打"
+    ],
+    "rules": [
+      {
+        "name": "The Chromatic Separation Rule",
+        "body": "屬性色只用於屬性標籤、色點與節點光環；剋制與反打一律用語意綠與紅。",
+        "section": "colors"
+      },
+      {
+        "name": "The Restrained Ambient Rule",
+        "body": "氛圍光暈透明度維持 0.20–0.28。",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "動態數字一律 tabular-nums。",
+        "section": "typography"
+      },
+      {
+        "name": "The Specular Top Rim Rule",
+        "body": "主要玻璃面板必有 1px 上緣內高光。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 在主要玻璃容器使用 .glass-blur / .glass-dock / .glass-sheet 工具類，維持上緣高光邊。",
+      "Do 為所有玻璃表面提供 prefers-reduced-transparency 與 prefers-reduced-motion 退路。",
+      "Do 讓無選擇時有冷光後備色，避免空白狀態畫面死黑。",
+      "Do 在粗指標裝置維持 44px 以上觸控目標。"
+    ],
+    "donts": [
+      "Don't 在畫布節點或邊線上加入高不透明度多色漸層文字或霓虹大光暈。",
+      "Don't 在卡片內再巢狀包多層高透明度玻璃卡片。",
+      "Don't 在 390px 窄螢幕下把守衛槽位縮到截斷圖片或讓觸控鈕過小。",
+      "Don't 用屬性色表示剋制或反打方向。"
+    ]
+  }
+}

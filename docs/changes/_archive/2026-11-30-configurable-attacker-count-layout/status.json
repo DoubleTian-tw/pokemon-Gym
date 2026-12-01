@@ -1,0 +1,56 @@
+{
+  "change_id": "2026-11-30-configurable-attacker-count-layout",
+  "target_module": "data-layer",
+  "mode": "upgrade",
+  "execution_mode": "selective",
+  "current_stage": "done",
+  "created_at": "2026-11-30T16:49:46+08:00",
+  "updated_at": "2026-12-01T11:08:17+08:00",
+  "branch": "feat/configurable-attacker-count-layout",
+  "stages": {
+    "sa": {
+      "status": "done",
+      "started_at": "2026-11-30T16:50:57+08:00",
+      "ended_at": "2026-11-30T16:55:54+08:00",
+      "output": "sa.md",
+      "handoff": "handoff/sa-output.md"
+    },
+    "sd": {
+      "status": "done",
+      "started_at": "2026-11-30T16:55:54+08:00",
+      "ended_at": "2026-11-30T17:03:54+08:00",
+      "output": "sd.md",
+      "handoff": "handoff/sd-output.md"
+    },
+    "implement": {
+      "status": "done",
+      "started_at": "2026-11-30T17:09:52+08:00",
+      "ended_at": "2026-11-30T17:11:02+08:00",
+      "handoff": "handoff/impl-output.md"
+    },
+    "review": {
+      "status": "done",
+      "started_at": "2026-11-30T17:11:09+08:00",
+      "iterations": 1,
+      "ended_at": "2026-11-30T17:11:36+08:00",
+      "handoff": "handoff/review-output.md"
+    },
+    "test": {
+      "status": "done",
+      "started_at": "2026-11-30T17:11:36+08:00",
+      "iterations": 0,
+      "ended_at": "2026-12-01T11:01:11+08:00",
+      "handoff": "handoff/test-output.md"
+    },
+    "commit": {
+      "status": "done",
+      "ended_at": "2026-12-01T11:08:17+08:00"
+    }
+  },
+  "review_iterations": 1,
+  "errors": [],
+  "stop_at": [
+    "sd"
+  ],
+  "test_iterations": 0
+}
