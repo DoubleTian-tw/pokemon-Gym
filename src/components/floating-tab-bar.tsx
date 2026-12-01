@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CircleDot, Info, Shield } from "lucide-react";
+import { Info, PlayingCardsFan, Swords } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TAB_ITEMS = [
-  { href: "/", label: "Gym", icon: Shield },
-  { href: "/pokedex", label: "Pokedex", icon: CircleDot },
+  { href: "/", label: "Gym", icon: Swords },
+  { href: "/pokedex", label: "Pokedex", icon: PlayingCardsFan },
   { href: "/about", label: "About", icon: Info },
 ] as const;
 
@@ -28,16 +28,17 @@ export function FloatingTabBar() {
             <Link
               key={href}
               href={href}
+              aria-label={label}
               aria-current={isActive ? "page" : undefined}
               className={cn(
-                "glass-motion-safe flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
+                "glass-motion-safe flex min-h-10 items-center justify-center rounded-full px-3 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
                 isActive
                   ? "bg-white/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.38)]"
                   : "text-[var(--ink-muted-glass)] hover:bg-white/8 hover:text-white",
               )}
             >
-              <Icon className="size-4 shrink-0" aria-hidden="true" />
-              <span>{label}</span>
+              <Icon className="size-5 shrink-0" aria-hidden="true" />
+              <span className="sr-only">{label}</span>
             </Link>
           );
         })}
