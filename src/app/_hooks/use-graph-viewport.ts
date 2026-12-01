@@ -8,7 +8,6 @@ import {
   createPanGesture,
   createPinchGesture,
   DRAG_THRESHOLD_PX,
-  INITIAL_VIEWPORT,
   releaseCaptureIfNeeded,
   resolveAfterPinch,
   stepPinchGesture,
@@ -21,18 +20,20 @@ import type { GraphNodeViewModel, NodePosition } from "@/app/_types/gym";
 export interface UseGraphViewportOptions {
   allowNodeDrag: boolean;
   onSelectNode: (nodeId: string | null) => void;
+  initialViewport: ViewportState;
 }
 
 export function useGraphViewport({
   allowNodeDrag,
   onSelectNode,
+  initialViewport,
 }: UseGraphViewportOptions) {
-  const [viewport, setViewport] = useState<ViewportState>(INITIAL_VIEWPORT);
+  const [viewport, setViewport] = useState<ViewportState>(initialViewport);
   const [overrides, setOverrides] = useState<Record<string, NodePosition>>({});
 
   const stageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<ViewportState>(INITIAL_VIEWPORT);
+  const viewportRef = useRef<ViewportState>(initialViewport);
   const activePointersRef = useRef<Map<number, Point>>(new Map());
   const gestureRef = useRef<GestureState | null>(null);
   const suppressClickRef = useRef(false);

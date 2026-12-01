@@ -3,6 +3,13 @@ export const MAX_ZOOM = 1.85;
 export const DRAG_THRESHOLD_PX = 4;
 export const INITIAL_VIEWPORT = { x: 0, y: 0, zoom: 1 };
 
+export function computeInitialViewport(
+  graphWidth: number,
+  baseWidth: number,
+): { x: number; y: number; zoom: number } {
+  return { x: (baseWidth - graphWidth) / 2, y: 0, zoom: 1 };
+}
+
 export interface Point {
   x: number;
   y: number;

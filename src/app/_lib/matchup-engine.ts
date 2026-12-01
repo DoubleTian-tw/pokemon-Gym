@@ -17,6 +17,7 @@ import {
 } from "@/lib/gym-meta";
 import { POKEMON_TYPE_META, type PokemonTypeId } from "@/lib/pokemon-types";
 import { POKEMON_FORM_ORDER } from "@/types/pokemon";
+import { DEFAULT_ATTACKER_COUNT } from "./attacker-count";
 import { TYPE_ATTACK_CHART } from "./type-chart";
 
 export interface RosterFilterOptions {
@@ -137,7 +138,7 @@ export function filterPokemonRoster(
 export function computeGymMatchups(
   roster: readonly PokemonCandidate[],
   defenderIds: readonly string[],
-  maxAttackers = 4,
+  maxAttackers: number = DEFAULT_ATTACKER_COUNT,
 ): GymMatchupResult {
   const rosterById = new Map(roster.map((pokemon) => [pokemon.id, pokemon]));
   const defenders = defenderIds

@@ -1,3 +1,4 @@
+import type { AttackerCount } from "@/app/_lib/attacker-count";
 import type { PokemonTypeId } from "@/lib/pokemon-types";
 import type { PokemonCandidate } from "@/types/pokemon";
 
@@ -50,6 +51,7 @@ export interface CanvasPreferences {
   showRisk: boolean;
   allowNodeDrag: boolean;
   allowMultiSelect: boolean;
+  attackerCount: AttackerCount;
 }
 
 export interface NodePosition {
@@ -100,6 +102,8 @@ export interface GraphEdgeViewModel {
   dotColor: string;
   isHighlighted: boolean;
   isDimmed: boolean;
+  /** 來源打手位於第 3 欄起（遠欄）時為 true，閒置連線淡化 */
+  isFar: boolean;
   showMidpointPill: boolean;
 }
 

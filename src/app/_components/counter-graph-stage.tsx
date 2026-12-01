@@ -67,7 +67,7 @@ export function CounterGraphStage({
           </span>
 
           <GraphEngineSvg
-            key={resetVersion}
+            key={`${resetVersion}|${preferences.attackerCount}|${stage.matchup.defenders.map((d) => d.id).join(",")}`}
             matchup={stage.matchup}
             lockedNodeIds={lockedNodeIds}
             preferences={preferences}

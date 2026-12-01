@@ -1,6 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  DEFAULT_ATTACKER_COUNT,
+  isAttackerCount,
+} from "@/app/_lib/attacker-count";
 import type { CanvasPreferences } from "@/app/_types/gym";
 
 const PREFERENCES_STORAGE_KEY = "pokemon-gym:canvas-preferences:v2";
@@ -12,6 +16,7 @@ export const DEFAULT_CANVAS_PREFERENCES: CanvasPreferences = {
   showRisk: true,
   allowNodeDrag: false,
   allowMultiSelect: false,
+  attackerCount: DEFAULT_ATTACKER_COUNT,
 };
 
 const DEFAULT_PREFS_JSON = JSON.stringify(DEFAULT_CANVAS_PREFERENCES);
@@ -41,6 +46,9 @@ function parseStoredPreferences(raw: string): CanvasPreferences {
         typeof parsed.allowMultiSelect === "boolean"
           ? parsed.allowMultiSelect
           : DEFAULT_CANVAS_PREFERENCES.allowMultiSelect,
+      attackerCount: isAttackerCount(parsed.attackerCount)
+        ? parsed.attackerCount
+        : DEFAULT_CANVAS_PREFERENCES.attackerCount,
     };
   } catch {
     return DEFAULT_CANVAS_PREFERENCES;

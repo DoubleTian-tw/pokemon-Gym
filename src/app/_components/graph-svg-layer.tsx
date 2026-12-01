@@ -83,7 +83,13 @@ export function GraphSvgLayer({
               strokeWidth={strokeWidth}
               strokeDasharray={edge.kind === "risk" ? "4 3.5" : undefined}
               strokeLinecap="round"
-              opacity={edge.isDimmed ? 0.09 : 1}
+              opacity={
+                edge.isDimmed
+                  ? 0.09
+                  : edge.isFar && !edge.isHighlighted
+                    ? 0.45
+                    : 1
+              }
               markerEnd={getEdgeMarkerEnd(prefix, edge)}
             />
           );

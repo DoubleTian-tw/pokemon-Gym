@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  ATTACKER_COUNT_OPTIONS,
+  isAttackerCount,
+} from "@/app/_lib/attacker-count";
 import type { CanvasPreferences } from "@/app/_types/gym";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -111,6 +115,31 @@ export function CanvasOptionsDialog({
               onUpdatePreference("allowMultiSelect", checked)
             }
           />
+          <div className="flex items-center justify-between gap-3 rounded-[14px] border border-white/12 bg-white/5 px-3 py-2.5">
+            <label
+              htmlFor="opt-attacker-count"
+              className="text-[13px] font-semibold text-[var(--ink-primary)]"
+            >
+              打手數量
+            </label>
+            <select
+              id="opt-attacker-count"
+              value={String(preferences.attackerCount)}
+              onChange={(event) => {
+                const value = Number(event.target.value);
+                if (isAttackerCount(value)) {
+                  onUpdatePreference("attackerCount", value);
+                }
+              }}
+              className="h-9 rounded-[10px] border border-white/12 bg-white/8 px-2.5 text-base font-semibold text-[var(--ink-primary)] focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none sm:text-[13px]"
+            >
+              {ATTACKER_COUNT_OPTIONS.map((count) => (
+                <option key={count} value={count} className="text-black">
+                  {count}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
