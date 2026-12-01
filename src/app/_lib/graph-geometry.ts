@@ -50,6 +50,7 @@ export function buildEdgeModel(
     targetOffsetY: 0,
     isHighlighted,
     isDimmed: hasFocus && !isHighlighted,
+    isFar: false,
     showMidpointPill:
       isHighlighted && preferences.edgeDetailMode === "edge-pill",
   };
@@ -99,6 +100,86 @@ export function computeColumnPositions(
   if (count === 1) return [{ x, y: height / 2 }];
   const step = (height - 114) / (count - 1);
   return Array.from({ length: count }, (_, idx) => ({ x, y: 58 + idx * step }));
+}
+
+export const GRAPH_HEIGHT_ROWS = 6;
+
+export function getColumnCapacity(colIndex: number): 6 | 5 {
+  return colIndex % 2 === 0 ? 6 : 5;
+}
+
+export function splitAttackerColumns(count: number): number[] {
+  const columns: number[] = [];
+  let remaining = Math.max(0, count);
+  while (remaining > 0) {
+    const size = Math.min(getColumnCapacity(columns.length), remaining);
+    columns.push(size);
+    remaining -= size;
+  }
+  return columns;
+}
+
+export function getAttackerColumnIndexes(count: number): number[] {
+  const indexes: number[] = [];
+  splitAttackerColumns(count).forEach((size, colIndex) => {
+    for (let i = 0; i < size; i += 1) indexes.push(colIndex);
+  });
+  return indexes;
+}
+
+export const COLUMN_PITCH_X = 120;
+export const GRAPH_BASE_WIDTH = 340;
+const DEFENDER_EDGE_INSET = 56;
+const FIRST_COLUMN_GAP = 228;
+
+export function computeGraphWidth(attackerCount: number): number {
+  const columnCount = Math.max(1, splitAttackerColumns(attackerCount).length);
+  return GRAPH_BASE_WIDTH + (columnCount - 1) * COLUMN_PITCH_X;
+}
+
+export function computeDefenderX(graphWidth: number): number {
+  return graphWidth - DEFENDER_EDGE_INSET;
+}
+
+export function computeAttackerColumnX(
+  graphWidth: number,
+  colIndex: number,
+): number {
+  return (
+    computeDefenderX(graphWidth) - FIRST_COLUMN_GAP - colIndex * COLUMN_PITCH_X
+  );
+}
+
+export function computeAttackerColumnPositions(
+  count: number,
+  graphWidth: number,
+  height: number,
+): NodePosition[] {
+  const columns = splitAttackerColumns(count);
+  const slotStep = (height - 114) / (GRAPH_HEIGHT_ROWS - 1);
+  const positions: NodePosition[] = [];
+
+  columns.forEach((size, colIndex) => {
+    const x = computeAttackerColumnX(graphWidth, colIndex);
+    const capacity = getColumnCapacity(colIndex);
+    for (let i = 0; i < size; i += 1) {
+      if (columns.length === 1) {
+        positions.push({
+          x,
+          y: height / 2 + (i - (size - 1) / 2) * slotStep,
+        });
+        continue;
+      }
+      const startSlot = size < capacity ? Math.floor((capacity - size) / 2) : 0;
+      const offset = capacity === 5 ? 0.5 : 0;
+      positions.push({
+        x,
+        y: 58 + (startSlot + i + offset) * slotStep,
+      });
+    }
+  });
+
+  return positions;
 }
 
 export function buildBezierPath(edge: GraphEdgeViewModel): {

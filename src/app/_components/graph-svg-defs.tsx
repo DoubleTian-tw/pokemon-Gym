@@ -105,8 +105,8 @@ export function GraphSvgDefs({ prefix }: { prefix: string }) {
         x2="56"
         y2="0"
       >
-        <stop offset="0%" stopColor="#ff453a" stopOpacity="0.24" />
-        <stop offset="100%" stopColor="#ff453a" stopOpacity="0.96" />
+        <stop offset="0%" stopColor="#ff453a" stopOpacity="0.45" />
+        <stop offset="100%" stopColor="#ff453a" stopOpacity="1" />
       </linearGradient>
 
       <marker

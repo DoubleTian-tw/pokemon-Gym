@@ -9,15 +9,20 @@ import type {
   NodePosition,
 } from "@/app/_types/gym";
 import { POKEMON_TYPE_META } from "@/lib/pokemon-types";
+import { MAX_DEFENDERS } from "@/app/_lib/defender-query";
 import {
   applyEdgeAnchorFanOut,
   buildEdgeModel,
+  computeAttackerColumnPositions,
+  computeAttackerColumnX,
   computeColumnPositions,
+  computeDefenderX,
+  computeGraphWidth,
+  getAttackerColumnIndexes,
 } from "./graph-geometry";
 
-const GRAPH_WIDTH = 340;
-const ATTACKER_X = 56;
-const DEFENDER_X = 284;
+const GRAPH_HEIGHT = MAX_DEFENDERS * 82 + 44;
+const FAR_COLUMN_START = 2;
 
 export function computeGraphViewModel(
   matchup: GymMatchupResult,
@@ -25,17 +30,25 @@ export function computeGraphViewModel(
   preferences: CanvasPreferences,
   positionOverrides?: Readonly<Record<string, NodePosition>>,
 ): GraphViewModel {
-  const maxRows = Math.max(matchup.attackers.length, matchup.defenders.length);
-  const height = Math.max(360, maxRows * 82 + 44);
+  const height = GRAPH_HEIGHT;
+  const width = computeGraphWidth(matchup.attackers.length);
+  const defenderX = computeDefenderX(width);
+  const firstColumnX = computeAttackerColumnX(width, 0);
+  const columnIndexes = getAttackerColumnIndexes(matchup.attackers.length);
+  const farAttackerNodeIds = new Set(
+    matchup.attackers
+      .filter((_, index) => columnIndexes[index] >= FAR_COLUMN_START)
+      .map((item) => `atk:${item.pokemon.id}`),
+  );
   const uncoveredSet = new Set(matchup.uncoveredDefenders.map((d) => d.id));
-  const atkPositions = computeColumnPositions(
+  const atkPositions = computeAttackerColumnPositions(
     matchup.attackers.length,
-    ATTACKER_X,
+    width,
     height,
   );
   const defPositions = computeColumnPositions(
     matchup.defenders.length,
-    DEFENDER_X,
+    defenderX,
     height,
   );
 
@@ -78,7 +91,10 @@ export function computeGraphViewModel(
       activeFocusIds,
       preferences,
     );
-    if (built) edges.push(built);
+    if (built) {
+      built.isFar = farAttackerNodeIds.has(built.sourceId);
+      edges.push(built);
+    }
   }
 
   if (preferences.showRisk) {
@@ -101,7 +117,10 @@ export function computeGraphViewModel(
         activeFocusIds,
         preferences,
       );
-      if (built) edges.push(built);
+      if (built) {
+        built.isFar = farAttackerNodeIds.has(built.targetId);
+        edges.push(built);
+      }
     }
   }
 
@@ -135,7 +154,7 @@ export function computeGraphViewModel(
     coverageCount: number,
     isPopularAttacker = false,
   ): GraphNodeViewModel => {
-    const pos = posMap.get(nodeId) ?? { x: ATTACKER_X, y: height / 2 };
+    const pos = posMap.get(nodeId) ?? { x: firstColumnX, y: height / 2 };
     const isFocused = activeFocusIds.has(nodeId);
     const isNeighbor = neighborIds.has(nodeId);
     return {
@@ -158,7 +177,7 @@ export function computeGraphViewModel(
   };
 
   return {
-    width: GRAPH_WIDTH,
+    width,
     height,
     nodes: [
       ...matchup.attackers.map((a) =>

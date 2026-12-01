@@ -7,6 +7,7 @@ export interface E2eLabels {
   canvasSettings: string;
   edgeDetailSwitch: string;
   stage: string;
+  attackerCountSelect: string;
 }
 
 export const e2eTargets = {
@@ -24,5 +25,6 @@ export const e2eTargets = {
     canvasSettings: "畫布顯示設定",
     edgeDetailSwitch: "頭像旁顯示剋制倍率",
     stage: "打手與守衛相剋連線舞台",
+    attackerCountSelect: "打手數量",
   } satisfies E2eLabels,
 } as const;

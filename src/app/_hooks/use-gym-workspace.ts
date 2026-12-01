@@ -56,8 +56,11 @@ export function useGymWorkspace() {
   const [onlyFinalEvolution, setOnlyFinalEvolution] = useState(true);
   const [resetVersion, setResetVersion] = useState(0);
   const [lockedNodeIds, setLockedNodeIds] = useState<readonly string[]>([]);
-  const { preferences, updatePreference, resetPreferences } =
-    useCanvasPreferences();
+  const {
+    preferences,
+    updatePreference: updateStoredPreference,
+    resetPreferences: resetStoredPreferences,
+  } = useCanvasPreferences();
 
   const defenderIds = parseDefenderIdsParam(
     searchParams.get(DEFENDER_QUERY_KEY),
@@ -68,7 +71,11 @@ export function useGymWorkspace() {
     searchParams.get(DEV_STATE_QUERY_KEY),
   );
 
-  const matchup = computeGymMatchups(POKEMON_ROSTER, defenderIds);
+  const matchup = computeGymMatchups(
+    POKEMON_ROSTER,
+    defenderIds,
+    preferences.attackerCount,
+  );
   const filteredRoster = filterPokemonRoster(
     GYM_DEFENDABLE_ROSTER,
     searchQuery,
@@ -85,7 +92,10 @@ export function useGymWorkspace() {
   };
 
   const replaceDefenders = (nextIds: readonly string[]) => {
-    setLockedNodeIds([]);
+    const changed =
+      nextIds.length !== defenderIds.length ||
+      nextIds.some((id, index) => id !== defenderIds[index]);
+    if (changed) resetView();
     const nextUrl = buildGymUrl(pathname, searchParams, nextIds, {
       clearDevState: true,
     });
@@ -112,7 +122,7 @@ export function useGymWorkspace() {
   };
 
   const clearDefenders = () => {
-    setLockedNodeIds([]);
+    resetView();
     const nextUrl = buildGymUrl(pathname, searchParams, [], {
       clearDevState: true,
     });
@@ -147,6 +157,16 @@ export function useGymWorkspace() {
   const resetView = () => {
     setLockedNodeIds([]);
     setResetVersion((prev) => prev + 1);
+  };
+
+  const updatePreference: typeof updateStoredPreference = (key, value) => {
+    updateStoredPreference(key, value);
+    if (key === "attackerCount") resetView();
+  };
+
+  const resetPreferences = () => {
+    resetStoredPreferences();
+    resetView();
   };
 
   const effectiveLockedNodeIds = preferences.allowMultiSelect
