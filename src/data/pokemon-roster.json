@@ -858,6 +858,24 @@
     "isFinalEvolution": true
   },
   {
+    "id": "clefable_mega",
+    "dexId": 36,
+    "zhName": "超級皮可西",
+    "enName": "Clefable (Mega)",
+    "form": "mega",
+    "types": [
+      "fairy",
+      "flying"
+    ],
+    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10278.png",
+    "baseAttack": 253,
+    "baseDefense": 205,
+    "baseStamina": 216,
+    "maxCp": 4265,
+    "canDefendGym": false,
+    "isFinalEvolution": true
+  },
+  {
     "id": "vulpix",
     "dexId": 37,
     "zhName": "六尾",
@@ -16369,6 +16387,23 @@
     "baseDefense": 178,
     "baseStamina": 198,
     "maxCp": 2763,
+    "canDefendGym": true,
+    "isFinalEvolution": true
+  },
+  {
+    "id": "pyukumuku",
+    "dexId": 771,
+    "zhName": "拳海參",
+    "enName": "Pyukumuku",
+    "form": "normal",
+    "types": [
+      "water"
+    ],
+    "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/771.png",
+    "baseAttack": 97,
+    "baseDefense": 224,
+    "baseStamina": 146,
+    "maxCp": 1551,
     "canDefendGym": true,
     "isFinalEvolution": true
   },
